@@ -1,0 +1,22 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: linear-gradient(#081129, #172b57) fixed;
+  color: #fff;
+  font-family: "Nunito", "Segoe UI", Roboto, sans-serif;
+}
+canvas.board { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; cursor: none; }
+.list { max-width: 760px; margin: 0 auto; padding: 48px 16px; }
+.list h1 { font-family: "Mountains of Christmas", serif; font-size: clamp(36px, 7vw, 56px); margin: 0 0 8px; }
+.list p { color: rgba(255,255,255,0.65); margin: 0 0 32px; }
+.card {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 20px 24px; margin-bottom: 12px; border-radius: 14px;
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+}
+.card a.open { color: #fff; text-decoration: none; font-size: 22px; font-weight: 800; }
+.card a.open:hover { text-decoration: underline; }
+.card .links { display: flex; gap: 16px; font-size: 15px; white-space: nowrap; }
+.card .links a { color: rgba(255,255,255,0.65); }
+.dots { display: flex; gap: 6px; margin-top: 8px; }
+.dots span { width: 14px; height: 14px; border-radius: 50%; }

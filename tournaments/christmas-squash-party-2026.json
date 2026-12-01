@@ -1,0 +1,13 @@
+{
+  "name": "Christmas Squash Party 2026",
+  "rankedinId": 76621,
+  "url": "https://www.rankedin.com/en/tournament/76621/christmas-squash-party-2026",
+  "format": { "gamesToWin": 2, "pointsPerGame": 11, "decider": "goldenPoint" },
+  "windowMinutes": 30,
+  "teams": [
+    { "id": "rudolph", "name": "Rudolph", "color": "#e53935", "icon": "icons/reindeer-red.png", "players": [] },
+    { "id": "dasher", "name": "Dasher", "color": "#fbc02d", "icon": "icons/reindeer-gold.png", "players": [] },
+    { "id": "comet", "name": "Comet", "color": "#43a047", "icon": "icons/reindeer-green.png", "players": [] },
+    { "id": "blitzen", "name": "Blitzen", "color": "#1e88e5", "icon": "icons/reindeer-blue.png", "players": [] }
+  ]
+}
