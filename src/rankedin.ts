@@ -183,6 +183,31 @@ export function parseCourt(c: CourtScoreboard): MatchSnapshot[] {
   return out;
 }
 
+function pairKey(m: MatchSnapshot): string {
+  return m.sides.map((ids) => [...ids].sort((a, b) => a - b).join('+')).sort().join(' vs ');
+}
+
+const FINAL = new Set(['finished', 'cancelled', 'bye']);
+
+/**
+ * Court data numbers matches differently from the Matches tab, so a court
+ * match is found in the Matches tab by its players. When the same players
+ * meet more than once, a live match goes to their first unfinished match and
+ * a finished one to the match with the same games, else the first unfinished.
+ * Returns undefined if the Matches tab has no such players yet.
+ */
+export function resolveCourtMatch(m: MatchSnapshot, section: MatchSnapshot[]): number | undefined {
+  const key = pairKey(m);
+  const same = section.filter((s) => pairKey(s) === key);
+  if (same.length <= 1) return same[0]?.id;
+  if (FINAL.has(m.status)) {
+    const games = JSON.stringify(m.games);
+    const twin = same.find((s) => FINAL.has(s.status) && JSON.stringify(s.games) === games);
+    if (twin) return twin.id;
+  }
+  return (same.find((s) => !FINAL.has(s.status)) ?? same[same.length - 1]).id;
+}
+
 export async function fetchCourtIds(tournamentId: number): Promise<number[]> {
   return getJson<number[]>(`${LIVE}/tournament/${tournamentId}/court-ids`);
 }

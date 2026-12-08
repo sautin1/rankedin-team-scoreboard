@@ -1,4 +1,4 @@
-import { fetchCourt, fetchCourtIds, fetchPlayers, fetchSection } from './rankedin';
+import { fetchCourt, fetchCourtIds, fetchPlayers, fetchSection, resolveCourtMatch } from './rankedin';
 import type { Tracker } from './tracker';
 import type { MatchSnapshot, TournamentConfig } from './types';
 
@@ -22,6 +22,7 @@ export function startLive(config: TournamentConfig, tracker: Tracker): SourceSta
   const tid = config.rankedinId;
   const ids = new Map<string, number>();
   let courtIds: number[] = [];
+  let sectionMatches: MatchSnapshot[] = [];
 
   const ok = () => {
     status.lastOk = Date.now();
@@ -56,6 +57,7 @@ export function startLive(config: TournamentConfig, tracker: Tracker): SourceSta
     status.published = s.published;
     for (const [r, n] of s.playerIds) ids.set(r, n);
     tracker.setPlayerIds(ids, Date.now());
+    sectionMatches = s.matches;
     tracker.ingest(s.matches, Date.now());
     ok();
   };
@@ -64,8 +66,14 @@ export function startLive(config: TournamentConfig, tracker: Tracker): SourceSta
     const results = await Promise.allSettled(courtIds.map(fetchCourt));
     const snaps: MatchSnapshot[] = [];
     for (const r of results) {
-      if (r.status === 'fulfilled') snaps.push(...r.value);
-      else fail(r.reason);
+      if (r.status === 'rejected') {
+        fail(r.reason);
+        continue;
+      }
+      for (const m of r.value) {
+        const id = resolveCourtMatch(m, sectionMatches);
+        if (id !== undefined) snaps.push({ ...m, id });
+      }
     }
     tracker.ingest(snaps, Date.now());
     if (results.every((r) => r.status === 'fulfilled')) ok();
