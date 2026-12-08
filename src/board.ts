@@ -151,11 +151,11 @@ export class Board {
     this.lastLeader = leader;
 
     const finished = tracker.finished;
-    if (finished && !this.wasFinished) this.showUntil = Date.now() + 20_000;
+    if (finished && !this.wasFinished) this.showUntil = Date.now() + 30_000;
     this.wasFinished = finished;
     if (finished && Date.now() > this.nextRocket) {
       const inShow = Date.now() < this.showUntil;
-      this.nextRocket = Date.now() + (inShow ? 250 + Math.random() * 400 : 4000 + Math.random() * 5000);
+      this.nextRocket = Date.now() + (inShow ? 120 + Math.random() * 250 : 900 + Math.random() * 1300);
       const { left, right, top, bottom } = this.layout();
       const colors = tracker.config.teams.map((t) => t.color);
       this.burst(left + Math.random() * (right - left), top + Math.random() * (bottom - top) * 0.6, colors[Math.floor(Math.random() * colors.length)], inShow ? 110 : 70);
