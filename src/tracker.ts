@@ -22,6 +22,7 @@ export class Tracker {
   readonly unknownPlayers = new Map<number, string>();
 
   private playerTeam = new Map<number, string>();
+  private gains = new Map<string, number>();
   private contrib = new Map<number, Map<string, number>>();
   private seeded = false;
 
@@ -81,6 +82,14 @@ export class Tracker {
     }
   }
 
+  /** Net change of each team's total since the previous call. */
+  takeGains(): Map<string, number> {
+    const g = this.gains;
+    this.gains = new Map();
+    for (const [team, d] of g) if (d === 0) g.delete(team);
+    return g;
+  }
+
   /** True once every published match has a final result. */
   get finished(): boolean {
     if (this.matches.size === 0) return false;
@@ -132,6 +141,7 @@ export class Tracker {
   }
 
   private push(team: string, t: number, v: number): void {
+    this.gains.set(team, (this.gains.get(team) ?? 0) + v - (this.totals.get(team) ?? 0));
     this.totals.set(team, v);
     const s = this.series.get(team);
     if (!s) return;

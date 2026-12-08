@@ -7,6 +7,8 @@ export interface SourceStatus {
   lastOk?: number;
   error?: string;
   published: boolean;
+  /** Set once the state on load has been read; changes after that are news. */
+  ready: boolean;
 }
 
 const COURT_POLL_MS = 3_000;
@@ -16,7 +18,7 @@ const PLAYERS_POLL_MS = 300_000;
 
 /** Polls RankedIn: courts for live scores, the Matches tab for final results. */
 export function startLive(config: TournamentConfig, tracker: Tracker): SourceStatus {
-  const status: SourceStatus = { published: false };
+  const status: SourceStatus = { published: false, ready: false };
   const tid = config.rankedinId;
   const ids = new Map<string, number>();
   let courtIds: number[] = [];
@@ -76,7 +78,8 @@ export function startLive(config: TournamentConfig, tracker: Tracker): SourceSta
     await every(COURT_IDS_POLL_MS, async () => {
       courtIds = await fetchCourtIds(tid);
     });
-    void every(COURT_POLL_MS, courts);
+    await every(COURT_POLL_MS, courts);
+    status.ready = true;
   })();
   return status;
 }
@@ -99,7 +102,7 @@ export function withDemoPlayers(config: TournamentConfig): TournamentConfig {
  * golden points and the odd walkover, fed through the same tracker.
  */
 export function startDemo(config: TournamentConfig, tracker: Tracker, speed = 1, totalMatches = 24): SourceStatus {
-  const status: SourceStatus = { published: true, lastOk: Date.now() };
+  const status: SourceStatus = { published: true, ready: true, lastOk: Date.now() };
   const ids = new Map<string, number>();
   const pool: { id: number; name: string; skill: number }[] = [];
   let next = 1;

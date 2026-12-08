@@ -62,4 +62,16 @@ describe('Tracker', () => {
     expect(t.totals.get('red')).toBe(3);
     expect(t.unknownPlayers.size).toBe(0);
   });
+
+  it('reports the net change of each team since the last check', () => {
+    const t = new Tracker(config, 0);
+    t.setPlayerIds(ids, 0);
+    t.ingest([m(1, [[1], [2]], [[3, 2]], 'live')], 10);
+    t.takeGains();
+    t.ingest([m(1, [[1], [2]], [[4, 2]], 'live'), m(2, [[3], [9]], [[1, 0]], 'live')], 20);
+    expect(t.takeGains()).toEqual(new Map([['red', 2]]));
+    t.ingest([m(1, [[1], [2]], [], 'cancelled', false)], 30);
+    expect(t.takeGains()).toEqual(new Map([['red', -4], ['blue', 20]]));
+    expect(t.takeGains().size).toBe(0);
+  });
 });

@@ -14,6 +14,16 @@ interface Particle {
   size: number;
 }
 
+interface Popup {
+  team: string;
+  delta: number;
+  /** Horizontal offset from the icon centre, so overlapping popups sit side by side. */
+  dx: number;
+  age: number;
+}
+
+const POPUP_LIFE = 1.4;
+
 interface Flake {
   x: number;
   y: number;
@@ -46,6 +56,7 @@ export class Board {
   private iconY = new Map<string, number>();
   private yMax = 20;
   private particles: Particle[] = [];
+  private popups: Popup[] = [];
   private flakes: Flake[] = [];
   private lastLeader: string | undefined;
   private wasFinished = false;
@@ -130,6 +141,7 @@ export class Board {
     this.yMax += (target - this.yMax) * k;
 
     this.placeIcons(k);
+    this.spawnPopups(dt);
 
     const leader = tracker.leader;
     if (leader !== this.lastLeader && leader && Date.now() - this.bornAt > 3000) {
@@ -192,6 +204,30 @@ export class Board {
     }
   }
 
+  /** One popup per team per update, holding the summed change; none for the state on load. */
+  private spawnPopups(dt: number): void {
+    for (const p of this.popups) p.age += dt;
+    this.popups = this.popups.filter((p) => p.age < POPUP_LIFE);
+    const gains = this.tracker.takeGains();
+    if (!this.status.ready) return;
+    const { right, icon } = this.layout();
+    const r = icon / 2;
+    for (const [team, delta] of gains) {
+      const young = this.popups.filter((p) => p.team === team && p.age < 0.5).length;
+      const dx = -r * 1.15 - young * this.popupRadius(delta) * 2.1;
+      this.popups.push({ team, delta, dx, age: 0 });
+      if (delta >= 5) {
+        const y = this.iconY.get(team) ?? 0;
+        this.burst(right + r * 0.15 + dx, y - r * 0.5, this.team(team).color, 8 + Math.min(delta, 22) * 2);
+      }
+    }
+  }
+
+  private popupRadius(delta: number): number {
+    const r = this.layout().icon / 2;
+    return r * 0.42 * (1 + (Math.min(Math.abs(delta), 22) / 22) * 0.9);
+  }
+
   private team(id: string): TeamConfig {
     return this.tracker.config.teams.find((t) => t.id === id)!;
   }
@@ -230,6 +266,7 @@ export class Board {
     this.drawAxes();
     for (const team of this.tracker.config.teams) this.drawLine(team);
     for (const team of this.tracker.config.teams) this.drawIcon(team);
+    this.drawPopups();
     this.drawParticles();
     this.drawFooter();
   }
@@ -403,6 +440,46 @@ export class Board {
     ctx.fillStyle = team.color;
     ctx.font = `700 ${Math.round(Math.max(14, h * 0.026))}px ${UI_FONT}`;
     ctx.fillText(team.name, tx, y + h * 0.038);
+  }
+
+  /** "+N" bubbles that rise a little above the icon and fade out. */
+  private drawPopups(): void {
+    const { ctx } = this;
+    const { right, icon } = this.layout();
+    const r = icon / 2;
+    for (const p of this.popups) {
+      const t = p.age / POPUP_LIFE;
+      const rise = 1 - (1 - t) ** 3;
+      const alpha = t < 0.1 ? t / 0.1 : t > 0.55 ? Math.max(0, (1 - t) / 0.45) : 1;
+      const pop = t < 0.12 ? 0.6 + (t / 0.12) * 0.55 : t < 0.22 ? 1.15 - ((t - 0.12) / 0.1) * 0.15 : 1;
+      const radius = this.popupRadius(p.delta) * pop;
+      const x = right + r * 0.15 + p.dx;
+      const y = (this.iconY.get(p.team) ?? 0) - r * 0.5 - rise * r * 1.4;
+      const gain = p.delta > 0;
+      const color = gain ? this.team(p.team).color : '#8a93a8';
+
+      ctx.save();
+      ctx.globalAlpha = alpha * (gain ? 1 : 0.8);
+      if (gain) {
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 16;
+      }
+      ctx.fillStyle = color;
+      ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+      ctx.lineWidth = Math.max(2, radius * 0.1);
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const text = `${gain ? '+' : '−'}${Math.abs(p.delta)}`;
+      ctx.font = `800 ${Math.round(radius * (text.length > 2 ? 0.8 : 0.95))}px ${UI_FONT}`;
+      ctx.fillText(text, x, y + radius * 0.04);
+      ctx.restore();
+    }
   }
 
   /** Gold crown centred at (cx, bottom edge y), `w` wide. */
