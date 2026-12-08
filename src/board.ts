@@ -155,7 +155,7 @@ export class Board {
     this.wasFinished = finished;
     if (finished && Date.now() > this.nextRocket) {
       const inShow = Date.now() < this.showUntil;
-      this.nextRocket = Date.now() + (inShow ? 120 + Math.random() * 250 : 900 + Math.random() * 1300);
+      this.nextRocket = Date.now() + (inShow ? 120 + Math.random() * 250 : 250 + Math.random() * 250);
       const { left, right, top, bottom } = this.layout();
       const colors = tracker.config.teams.map((t) => t.color);
       this.burst(left + Math.random() * (right - left), top + Math.random() * (bottom - top) * 0.6, colors[Math.floor(Math.random() * colors.length)], inShow ? 110 : 70);
