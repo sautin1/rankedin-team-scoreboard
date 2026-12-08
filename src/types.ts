@@ -8,7 +8,7 @@ export interface MatchFormat {
 }
 
 export interface PlayerConfig {
-  /** RankedIn player id, e.g. "R000136026" (from the profile URL). */
+  /** RankedIn player id, e.g. "R000136026" or "F003763505" (from the profile URL). */
   id: string;
   name?: string;
 }

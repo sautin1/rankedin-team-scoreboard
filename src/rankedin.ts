@@ -53,7 +53,7 @@ function sideIds(s: SectionSide | null): number[] {
 }
 
 function rankedinIdFromUrl(url: string | null): string | undefined {
-  return url?.match(/\/player\/(R\d+)/)?.[1];
+  return url?.match(/\/player\/([A-Z]\d+)/)?.[1];
 }
 
 export function parseSectionMatch(m: SectionMatch): MatchSnapshot {
