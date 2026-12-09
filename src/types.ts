@@ -25,7 +25,8 @@ export interface TeamConfig {
 export interface TournamentConfig {
   /** File name without .json; used in the page URL. */
   slug: string;
-  name: string;
+  /** Not in the file: loaded from RankedIn at runtime. */
+  name?: string;
   rankedinId: number;
   url: string;
   format: MatchFormat;

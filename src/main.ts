@@ -1,5 +1,6 @@
 import { Board } from './board';
 import { tournaments } from './config';
+import { fetchTournamentName } from './rankedin';
 import { startDemo, startLive, withDemoPlayers } from './sources';
 import { Tracker } from './tracker';
 
@@ -22,7 +23,7 @@ if (!config) {
       ${tournaments.map((t) => `
         <div class="card">
           <div>
-            <a class="open" href="?t=${encodeURIComponent(t.slug)}">${esc(t.name)}</a>
+            <a class="open" data-tid="${t.rankedinId}" href="?t=${encodeURIComponent(t.slug)}">${esc(t.slug)}</a>
             <div class="dots">${t.teams.map((team) => `<span style="background:${esc(team.color)}" title="${esc(team.name)}"></span>`).join('')}</div>
           </div>
           <div class="links">
@@ -31,8 +32,20 @@ if (!config) {
           </div>
         </div>`).join('')}
     </div>`;
+  for (const a of app.querySelectorAll<HTMLAnchorElement>('a[data-tid]')) {
+    fetchTournamentName(Number(a.dataset.tid)).then((name) => (a.textContent = name), () => {});
+  }
 } else {
-  document.title = config.name;
+  // The name lives in RankedIn; retry until it loads so the header is never left empty.
+  const loadName = () =>
+    fetchTournamentName(config.rankedinId).then(
+      (name) => {
+        config.name = name;
+        document.title = name;
+      },
+      () => setTimeout(loadName, 10_000),
+    );
+  void loadName();
   const now = Date.now();
   const demo = params.has('demo');
   const windowMinutes = Number(params.get('window')) || config.windowMinutes || 30;

@@ -277,7 +277,7 @@ export class Board {
     ctx.textAlign = 'left';
     ctx.fillStyle = '#ffffff';
     ctx.font = `700 ${Math.round(h * 0.06)}px ${FONT}`;
-    ctx.fillText(this.tracker.config.name, Math.max(48, w * 0.045), h * 0.07);
+    ctx.fillText(this.tracker.config.name ?? '', Math.max(48, w * 0.045), h * 0.07);
 
     ctx.textAlign = 'right';
     ctx.font = `600 ${Math.round(h * 0.03)}px ${UI_FONT}`;

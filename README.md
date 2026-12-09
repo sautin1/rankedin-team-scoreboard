@@ -7,7 +7,7 @@
 ## Новый турнир
 
 1. Скопировать `tournaments/christmas-squash-party-2026.json` в `tournaments/<slug>.json`.
-2. Указать `name`, `rankedinId` (число из ссылки RankedIn), `url`, формат матча:
+2. Указать `rankedinId` (число из ссылки RankedIn; название турнира табло берёт из RankedIn), `url`, формат матча:
    `gamesToWin` (2 — до двух побед), `pointsPerGame` (11), `decider` (`goldenPoint` или `fullGame`).
 3. Команды: `id`, `name`, `color`, `icon` (`icons/reindeer-<цвет>.png`), `players`.
    Список заявившихся игроков в нужном виде печатает `npm run players -- <rankedinId>`.

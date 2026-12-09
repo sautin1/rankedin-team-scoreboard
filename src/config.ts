@@ -4,7 +4,7 @@ const files = import.meta.glob<{ default: Omit<TournamentConfig, 'slug'> }>('../
 
 export const tournaments: TournamentConfig[] = Object.entries(files)
   .map(([path, mod]) => ({ ...mod.default, slug: path.match(/([^/]+)\.json$/)![1] }))
-  .sort((a, b) => a.name.localeCompare(b.name));
+  .sort((a, b) => a.slug.localeCompare(b.slug));
 
 export function iconUrl(icon: string): string {
   return /^https?:/.test(icon) ? icon : import.meta.env.BASE_URL + icon;

@@ -12,6 +12,11 @@ async function getJson<T>(url: string): Promise<T> {
   return res.json() as Promise<T>;
 }
 
+export async function fetchTournamentName(tournamentId: number): Promise<string> {
+  const data = await getJson<{ TournamentSidebarModel: { TournamentName: string } }>(`${API}/GetInfoAsync?id=${tournamentId}`);
+  return data.TournamentSidebarModel.TournamentName;
+}
+
 // --- Matches tab: every match of the tournament with final results ---
 
 interface SectionSide {
