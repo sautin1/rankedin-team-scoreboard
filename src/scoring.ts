@@ -17,14 +17,16 @@ export function maxPerMatch(format: MatchFormat): number {
  * `pointsPerGame - 1`; while a game is in progress both sides are capped, so
  * a side's points never go down during a match. A golden-point decider gives
  * +1 to its winner. Matches decided without play give the winner the
- * walkover/bye points and the other side 0.
+ * walkover/bye points; the other side keeps the points it played before
+ * retiring, if RankedIn has the score, and gets 0 otherwise.
  */
 export function matchPoints(m: MatchSnapshot, rules: PointRules): [number, number] {
   if (m.status === 'scheduled') return [0, 0];
   if (m.status === 'bye' || m.status === 'cancelled') {
     const pts = m.status === 'bye' ? rules.byePoints : rules.walkoverPoints;
     const firstWon = m.firstWon ?? m.sides[1].length === 0;
-    return firstWon ? [pts, 0] : [0, pts];
+    const [pa, pb] = m.games.length > 0 ? matchPoints({ ...m, status: 'live' }, rules) : [0, 0];
+    return firstWon ? [pts, pb] : [pa, pts];
   }
 
   const { gamesToWin, pointsPerGame: P, decider } = rules.format;

@@ -53,7 +53,11 @@ describe('matchPoints', () => {
 
   it('gives walkover points to the winner and nothing to the other side', () => {
     expect(matchPoints(match([], 'cancelled', false), rules)).toEqual([0, 22]);
-    expect(matchPoints(match([[7, 3]], 'cancelled', true), rules)).toEqual([22, 0]);
+  });
+
+  it('lets a retired player keep the points played before retiring', () => {
+    expect(matchPoints(match([[11, 7], [5, 3]], 'cancelled', true), rules)).toEqual([22, 10]);
+    expect(matchPoints(match([[12, 10], [3, 1]], 'cancelled', false), rules)).toEqual([14, 22]);
   });
 
   it('gives bye points to the player with no opponent', () => {
