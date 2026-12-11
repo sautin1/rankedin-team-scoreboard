@@ -1,7 +1,7 @@
 {
   "rankedinId": 76938,
   "url": "https://www.rankedin.com/en/tournament/76938/fitland-ziemassvetku-turnirs-2026",
-  "format": { "gamesToWin": 2, "pointsPerGame": 11, "decider": "goldenPoint" },
+  "format": { "gamesToWin": 2, "pointsPerGame": 11, "decider": "fullGame" },
   "windowMinutes": 30,
   "teams": [
     {
