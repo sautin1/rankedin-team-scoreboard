@@ -1,0 +1,59 @@
+{
+  "rankedinId": 76938,
+  "url": "https://www.rankedin.com/en/tournament/76938/fitland-ziemassvetku-turnirs-2026",
+  "format": { "gamesToWin": 2, "pointsPerGame": 11, "decider": "goldenPoint" },
+  "windowMinutes": 30,
+  "teams": [
+    {
+      "id": "rudolph", "name": "Rudolph", "color": "#e53935", "icon": "icons/reindeer-red.png",
+      "players": [
+        {"id":"R000187202","name":"Gatis Lagzdiņš"},
+        {"id":"R000140989","name":"Ilvars Auseklis"},
+        {"id":"R000105619","name":"Imants Parādnieks"},
+        {"id":"R000292660","name":"Dāvids Borisovs"},
+        {"id":"R000392597","name":"Ričards Rikmanis"},
+        {"id":"R000028471","name":"Edite Masalska"},
+        {"id":"R000295856","name":"Karina Zacepina"},
+        {"id":"R000250810","name":"Liene Ekša"}
+      ]
+    },
+    {
+      "id": "dasher", "name": "Dasher", "color": "#fbc02d", "icon": "icons/reindeer-gold.png",
+      "players": [
+        {"id":"R000067520","name":"Aivars Dziļums"},
+        {"id":"R000212461","name":"Sandijs Paskauskis"},
+        {"id":"R000045182","name":"Artūrs Puķe"},
+        {"id":"R000373098","name":"Raivo Zimelis"},
+        {"id":"R000337852","name":"Lauris Heins"},
+        {"id":"R000323027","name":"Vizma Simane"},
+        {"id":"R000045350","name":"Anna Malarenko"},
+        {"id":"R000293697","name":"Olita Aizkalna"}
+      ]
+    },
+    {
+      "id": "comet", "name": "Comet", "color": "#43a047", "icon": "icons/reindeer-green.png",
+      "players": [
+        {"id":"R000250722","name":"Oskars Daukšts"},
+        {"id":"R000323058","name":"Aigars Sīmanis"},
+        {"id":"R000039927","name":"Aivars Brokans"},
+        {"id":"R000212318","name":"Eduards Šveida"},
+        {"id":"R000160768","name":"Roberts Moris"},
+        {"id":"R000040855","name":"Agnese Anna Balčuna"},
+        {"id":"R000383719","name":"Alīna Bartkēviča"},
+        {"id":"R000317719","name":"leva Smite"}
+      ]
+    },
+    {
+      "id": "blitzen", "name": "Blitzen", "color": "#1e88e5", "icon": "icons/reindeer-blue.png",
+      "players": [
+        {"id":"R000136026","name":"Gatis Dinters"},
+        {"id":"R000170368","name":"Pēteris Grīnbergs"},
+        {"id":"R000296380","name":"Amirs Januševskis"},
+        {"id":"R000392596","name":"Lauris Vaivads"},
+        {"id":"R000149204","name":"Eva Belozuba"},
+        {"id":"R000384044","name":"Loreta Lasenberga"},
+        {"id":"R000251510","name":"Santa Auguste-Šole"}
+      ]
+    }
+  ]
+}
