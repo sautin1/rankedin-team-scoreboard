@@ -18,7 +18,8 @@ export function maxPerMatch(format: MatchFormat): number {
  * a side's points never go down during a match. A golden-point decider gives
  * +1 to its winner. Matches decided without play give the winner the
  * walkover/bye points; the other side keeps the points it played before
- * retiring, if RankedIn has the score, and gets 0 otherwise.
+ * retiring, if RankedIn has the score, and gets 0 otherwise. A finished match
+ * with no game scores gives its winner the max per match and the loser 0.
  */
 export function matchPoints(m: MatchSnapshot, rules: PointRules): [number, number] {
   if (m.status === 'scheduled') return [0, 0];
@@ -31,6 +32,11 @@ export function matchPoints(m: MatchSnapshot, rules: PointRules): [number, numbe
 
   const { gamesToWin, pointsPerGame: P, decider } = rules.format;
   const finished = m.status === 'finished';
+  // A result typed in as games only ("2:0") has no rallies: count it as a walkover.
+  if (finished && m.games.length === 0 && m.firstWon !== undefined) {
+    const max = maxPerMatch(rules.format);
+    return m.firstWon ? [max, 0] : [0, max];
+  }
   let wonA = 0;
   let wonB = 0;
   let pa = 0;

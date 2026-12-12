@@ -29,6 +29,15 @@ describe('Tracker', () => {
     expect(t.unknownPlayers.has(9)).toBe(true);
   });
 
+  it('keeps the rallies of a final result when another source has it only as games', () => {
+    const t = new Tracker(config, 0);
+    t.setPlayerIds(ids, 0);
+    t.ingest([m(1, [[1], [2]], [[12, 10], [11, 6]], 'finished', true)], 10);
+    t.ingest([m(1, [[1], [2]], [], 'finished', true)], 20);
+    expect(t.totals.get('red')).toBe(22);
+    expect(t.totals.get('blue')).toBe(16);
+  });
+
   it('does not let a stale live state override a final result', () => {
     const t = new Tracker(config, 0);
     t.setPlayerIds(ids, 0);

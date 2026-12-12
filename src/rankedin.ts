@@ -68,7 +68,9 @@ export function parseSectionMatch(m: SectionMatch): MatchSnapshot {
   const games = (r?.Score?.DetailedScoring ?? [])
     .map((g): [number, number] => [g.FirstParticipantScore, g.SecondParticipantScore])
     .filter(([a, b]) => a > 0 || b > 0);
-  const start = m.Date ? new Date(m.Date).getTime() : undefined;
+  // A match recreated in RankedIn loses its date: "0001-01-01T00:00:00".
+  const date = m.Date ? new Date(m.Date).getTime() : NaN;
+  const start = date > Date.UTC(2000, 0, 1) ? date : undefined;
   const endedAt = start !== undefined ? start + (r?.TotalDurationInMinutes ?? 0) * 60_000 : undefined;
   const firstWon = r?.IsFirstParticipantWinner ?? undefined;
 

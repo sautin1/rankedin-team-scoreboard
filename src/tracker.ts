@@ -68,6 +68,8 @@ export class Tracker {
       const old = this.matches.get(s.id);
       if (old && FINAL.has(old.status) && !FINAL.has(s.status)) continue;
       if (old && s.status === 'scheduled') continue;
+      // The court may still hold the rallies of a result the Matches tab has only as games.
+      if (old && FINAL.has(old.status) && old.games.length > 0 && FINAL.has(s.status) && s.games.length === 0 && old.firstWon === s.firstWon) continue;
       this.matches.set(s.id, s);
       fresh.push(s);
     }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { resolveCourtMatch } from './rankedin';
+import { parseSectionMatch, resolveCourtMatch } from './rankedin';
 import type { MatchSnapshot } from './types';
 
 function m(id: number, sides: [number[], number[]], status: MatchSnapshot['status'], games: [number, number][] = []): MatchSnapshot {
@@ -23,5 +23,16 @@ describe('resolveCourtMatch', () => {
 
   it('skips players the Matches tab does not have', () => {
     expect(resolveCourtMatch(m(903, [[5], [6]], 'live'), section)).toBeUndefined();
+  });
+});
+
+describe('parseSectionMatch', () => {
+  it('drops the placeholder date of a recreated match', () => {
+    const side = { Name: 'A', Player1Id: 1, Player2Id: 0, Player1Url: null, Player2Url: null };
+    const snap = parseSectionMatch({
+      Id: 1, Date: '0001-01-01T00:00:00', Challenger: side, Challenged: { ...side, Name: 'B', Player1Id: 2 }, Cancellation: null,
+      MatchResult: { Score: { DetailedScoring: [] }, TotalDurationInMinutes: null, IsFirstParticipantWinner: true, IsPlayed: true },
+    });
+    expect(snap).toMatchObject({ status: 'finished', games: [], firstWon: true, endedAt: undefined });
   });
 });

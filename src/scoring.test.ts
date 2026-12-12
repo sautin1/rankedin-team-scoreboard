@@ -51,6 +51,11 @@ describe('matchPoints', () => {
     expect(matchPoints(match([[11, 5], [11, 3], [0, 0]], 'finished', true), rules)).toEqual([22, 8]);
   });
 
+  it('counts a result with no game scores as max to the winner and nothing to the loser', () => {
+    expect(matchPoints(match([], 'finished', true), rules)).toEqual([22, 0]);
+    expect(matchPoints(match([], 'finished', false), rules)).toEqual([0, 22]);
+  });
+
   it('gives walkover points to the winner and nothing to the other side', () => {
     expect(matchPoints(match([], 'cancelled', false), rules)).toEqual([0, 22]);
   });
