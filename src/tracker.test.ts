@@ -64,6 +64,16 @@ describe('Tracker', () => {
     expect(t.series.get('red')).toEqual([{ t: 440_000, v: 0 }, { t: 500_000, v: 22 }]);
   });
 
+  it('places finished matches without an end time at the start of the trail', () => {
+    const t = new Tracker(config, 1_000_000);
+    t.setPlayerIds(ids, 0);
+    t.ingest([
+      m(1, [[1], [2]], [[11, 2], [11, 3]], 'finished', true, 500_000),
+      m(2, [[3], [2]], [], 'finished', false),
+    ], 1_000_000);
+    expect(t.series.get('blue')).toEqual([{ t: 440_000, v: 0 }, { t: 440_000, v: 22 }, { t: 500_000, v: 27 }]);
+  });
+
   it('applies points of matches seen before their players were mapped', () => {
     const t = new Tracker(config, 0);
     t.ingest([m(1, [[1], [2]], [[3, 2]], 'live')], 10);

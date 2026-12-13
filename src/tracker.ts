@@ -59,7 +59,8 @@ export class Tracker {
 
   /**
    * Merges match states from any source. On the first call finished matches
-   * are placed at their estimated end time to rebuild the trail; afterwards
+   * are placed at their estimated end time to rebuild the trail (those without
+   * one at its start); afterwards
    * every change is placed at `now`.
    */
   ingest(snapshots: MatchSnapshot[], now: number): void {
@@ -75,10 +76,14 @@ export class Tracker {
     }
     if (!this.seeded) {
       this.seeded = true;
-      fresh.sort((a, b) => (a.endedAt ?? now) - (b.endedAt ?? now));
-      const earliest = Math.min(now, ...fresh.map((s) => s.endedAt ?? now));
-      for (const s of this.series.values()) s[0].t = Math.min(s[0].t, earliest - 60_000);
-      for (const s of fresh) this.apply(s, FINAL.has(s.status) ? Math.min(s.endedAt ?? now, now) : now);
+      // Final results without a time go first, at the start of the trail, so the trail
+      // ends at the same order as the totals.
+      const at = (s: MatchSnapshot) => (!FINAL.has(s.status) ? now : s.endedAt === undefined ? -Infinity : Math.min(s.endedAt, now));
+      fresh.sort((a, b) => at(a) - at(b));
+      const earliest = Math.min(now, ...fresh.map(at).filter(Number.isFinite));
+      let start = earliest - 60_000;
+      for (const s of this.series.values()) start = s[0].t = Math.min(s[0].t, start);
+      for (const s of fresh) this.apply(s, Math.max(at(s), start));
     } else {
       for (const s of fresh) this.apply(s, now);
     }
