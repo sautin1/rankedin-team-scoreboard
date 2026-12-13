@@ -265,6 +265,7 @@ export class Board {
     this.drawHeader();
     this.drawAxes();
     for (const team of this.tracker.config.teams) this.drawLine(team);
+    this.drawTies();
     for (const team of this.tracker.config.teams) this.drawIcon(team);
     this.drawPopups();
     this.drawParticles();
@@ -372,6 +373,52 @@ export class Board {
     ctx.shadowBlur = 14;
     ctx.lineWidth = Math.max(3, this.h * 0.006);
     ctx.stroke();
+    ctx.restore();
+  }
+
+  /** Value of a team's trail at time t. */
+  private valueAt(team: string, t: number): number {
+    const pts = this.tracker.series.get(team)!;
+    let lo = 0;
+    let hi = pts.length - 1;
+    while (lo < hi) {
+      const mid = (lo + hi + 1) >> 1;
+      if (pts[mid].t <= t) lo = mid;
+      else hi = mid - 1;
+    }
+    return pts[lo].v;
+  }
+
+  /** Where the lines of several teams coincide, their colours take turns in short dashes. */
+  private drawTies(): void {
+    const { ctx } = this;
+    const { left, right } = this.layout();
+    const teams = this.tracker.config.teams;
+    const now = Date.now();
+    const time = (x: number) => now - ((right - x) / (right - left)) * this.windowMs;
+    const dash = Math.max(10, this.h * 0.014);
+    ctx.save();
+    ctx.lineWidth = Math.max(3, this.h * 0.006);
+    for (let x0 = left, k = 0; x0 < right; x0 += dash, k++) {
+      const x1 = Math.min(x0 + dash, right);
+      const groups = new Map<number, TeamConfig[]>();
+      for (const team of teams) {
+        const v = this.valueAt(team.id, time(x0));
+        if (v !== this.valueAt(team.id, time(x1))) continue;
+        const g = groups.get(v);
+        if (g) g.push(team);
+        else groups.set(v, [team]);
+      }
+      for (const [v, g] of groups) {
+        if (g.length < 2) continue;
+        const y = this.y(v);
+        ctx.strokeStyle = g[k % g.length].color;
+        ctx.beginPath();
+        ctx.moveTo(x0, y);
+        ctx.lineTo(x1, y);
+        ctx.stroke();
+      }
+    }
     ctx.restore();
   }
 
