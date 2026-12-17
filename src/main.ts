@@ -1,5 +1,7 @@
 import { Board } from './board';
 import { tournaments } from './config';
+import { decodeTeams, withTeams } from './draw';
+import { startDraw } from './drawView';
 import { fetchTournamentName } from './rankedin';
 import { startDemo, startLive, withDemoPlayers } from './sources';
 import { Tracker } from './tracker';
@@ -7,7 +9,16 @@ import { Tracker } from './tracker';
 const app = document.getElementById('app')!;
 const params = new URLSearchParams(location.search);
 const slug = params.get('t');
-const found = tournaments.find((t) => t.slug === slug);
+let found = tournaments.find((t) => t.slug === slug);
+// A draw result passed in the link fills the teams until it is written into the config.
+const teamsCode = params.get('teams');
+if (found?.draw && teamsCode && !params.has('draw')) {
+  try {
+    found = withTeams(found, decodeTeams(teamsCode, found.draw.players.length, found.teams.length));
+  } catch {
+    // Malformed link: fall back to the config's own teams.
+  }
+}
 const config = found && params.has('demo') ? withDemoPlayers(found) : found;
 
 function esc(s: string): string {
@@ -35,6 +46,8 @@ if (!config) {
   for (const a of app.querySelectorAll<HTMLAnchorElement>('a[data-tid]')) {
     fetchTournamentName(Number(a.dataset.tid)).then((name) => (a.textContent = name), () => {});
   }
+} else if (params.has('draw')) {
+  startDraw(app, config, params);
 } else {
   // The name lives in RankedIn; retry until it loads so the header is never left empty.
   const loadName = () =>

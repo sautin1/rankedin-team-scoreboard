@@ -20,3 +20,73 @@ canvas.board { position: fixed; inset: 0; width: 100vw; height: 100vh; display: 
 .card .links a { color: rgba(255,255,255,0.65); }
 .dots { display: flex; gap: 6px; margin-top: 8px; }
 .dots span { width: 14px; height: 14px; border-radius: 50%; }
+
+/* --- Draw --- */
+.draw { position: fixed; inset: 0; display: flex; flex-direction: column; padding: 2.5vh 2.5vw 3vh; overflow: hidden; }
+.draw-title { font-family: "Mountains of Christmas", serif; font-size: 6vh; line-height: 1; margin: 0 0 2.5vh; min-height: 6vh; }
+.draw-body { flex: 1; display: flex; min-height: 0; transition: margin 1s ease; }
+.draw.final .draw-body { margin-bottom: 3.5vh; }
+.draw-queue {
+  width: 27vw; flex: none; padding-right: 2.5vw; margin-right: 2.5vw;
+  border-right: 2px solid rgba(255,255,255,0.18);
+  transition: width 1s ease, padding 1s ease, margin 1s ease, opacity 0.6s ease, border-color 1s ease;
+}
+.draw-slots { position: relative; height: 100%; }
+.draw-card {
+  position: absolute; left: 0; right: 0; height: calc(25% - 2vh);
+  display: flex; flex-direction: column; justify-content: center; gap: 0.6vh;
+  padding: 0 1.6vw; border-radius: 2vh;
+  background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.22);
+  box-shadow: 0 1vh 3vh rgba(0,0,0,0.25);
+  transition: top 0.22s ease, transform 0.7s cubic-bezier(.2,.8,.3,1), opacity 0.7s ease, background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.draw-card .name { font-size: 3.4vh; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.draw-card .seed { font-size: 2.3vh; font-weight: 700; color: #ffd54f; min-height: 2.3vh; }
+.draw-card.below { transform: translateY(110vh); }
+.draw-slots.shuffling .draw-card { animation: wobble 0.5s ease-in-out infinite alternate; }
+.draw-card.picked {
+  animation: none !important; transform: scale(1.06);
+  background: color-mix(in srgb, var(--c) 45%, #0d1b3d); border-color: var(--c);
+  box-shadow: 0 0 4vh var(--c);
+}
+.draw-card.flying { z-index: 10; transform-origin: 0 50%; transition: transform 0.9s cubic-bezier(.5,0,.3,1), opacity 0.9s ease-in; }
+@keyframes wobble { from { transform: rotate(-0.6deg); } to { transform: rotate(0.6deg); } }
+
+.draw-grid { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 2vh 1.6vw; min-width: 0; }
+.draw-team {
+  display: flex; flex-direction: column; min-width: 0; padding: 1.6vh 1vw; border-radius: 2vh;
+  background: rgba(255,255,255,0.06); border: 2px solid color-mix(in srgb, var(--c) 55%, transparent);
+}
+.draw-team-head { display: flex; align-items: center; gap: 1vw; margin-bottom: 1.2vh; }
+.draw-team-head img {
+  width: 8vh; height: 8vh; border-radius: 50%; object-fit: cover; flex: none;
+  background: #0d1b3d; border: 0.35vh solid var(--c); box-shadow: 0 0 2vh var(--c);
+}
+.draw-team-head span { font-family: "Mountains of Christmas", serif; font-weight: 700; font-size: 4.6vh; color: var(--c); }
+.draw-roster { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5vh; }
+.draw-roster li { display: flex; align-items: baseline; justify-content: space-between; gap: 1vw; padding: 0.3vh 0.6vw; border-radius: 1vh; transition: font-size 1s ease; font-size: 2.3vh; }
+.draw-roster .name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.draw-roster .seed { font-size: 0.75em; color: rgba(255,255,255,0.55); flex: none; }
+.draw-roster li.pending { visibility: hidden; }
+.draw-roster li.arrived { animation: arrive 1.4s ease-out; }
+@keyframes arrive { from { background: color-mix(in srgb, var(--c) 70%, transparent); } to { background: transparent; } }
+
+.draw.final .draw-queue { width: 0; padding-right: 0; margin-right: 0; opacity: 0; border-color: transparent; }
+.draw.final .draw-roster li { font-size: 2.7vh; }
+.draw.instant .draw-queue, .draw.instant .draw-roster li { transition: none; }
+
+.draw-actions {
+  position: fixed; right: 1.6vw; bottom: 1.4vh; display: flex; gap: 10px;
+  opacity: 0; pointer-events: none; transition: opacity 0.6s ease 1s;
+}
+.draw.final .draw-actions { opacity: 1; pointer-events: auto; }
+.draw-btn {
+  font: 600 14px "Nunito", sans-serif; color: rgba(255,255,255,0.7); text-decoration: none; cursor: pointer;
+  padding: 6px 12px; border-radius: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18);
+}
+.draw-btn:hover { color: #fff; background: rgba(255,255,255,0.14); }
+.draw-toast {
+  position: fixed; left: 50%; bottom: 4vh; transform: translateX(-50%); padding: 10px 18px; border-radius: 10px;
+  background: rgba(0,0,0,0.6); font: 600 16px "Nunito", sans-serif; opacity: 0; transition: opacity 0.3s; pointer-events: none;
+}
+.draw-toast.on { opacity: 1; }

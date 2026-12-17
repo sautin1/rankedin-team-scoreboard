@@ -7,6 +7,48 @@
     { "id": "rudolph", "name": "Rudolph", "color": "#e53935", "icon": "icons/reindeer-red.png", "players": [] },
     { "id": "dasher", "name": "Dasher", "color": "#fbc02d", "icon": "icons/reindeer-gold.png", "players": [] },
     { "id": "comet", "name": "Comet", "color": "#43a047", "icon": "icons/reindeer-green.png", "players": [] },
-    { "id": "blitzen", "name": "Blitzen", "color": "#1e88e5", "icon": "icons/reindeer-blue.png", "players": [] }
-  ]
+    { "id": "blitzen", "name": "Blitzen", "color": "#1e88e5", "icon": "icons/reindeer-blue.png", "players": [] },
+    { "id": "vixen", "name": "Vixen", "color": "#8e24aa", "icon": "icons/reindeer-purple.png", "players": [] },
+    { "id": "cupid", "name": "Cupid", "color": "#00acc1", "icon": "icons/reindeer-turquoise.png", "players": [] }
+  ],
+  "draw": {
+    "players": [
+      {"id":"R000196974","name":"Lukas Kazemekaitis","seed":"1"},
+      {"id":"R000029261","name":"Andrejs Sautins","seed":"2"},
+      {"id":"R000039859","name":"Aivars Lucijanovs","seed":"3/4"},
+      {"id":"R000046202","name":"Ēriks Strods","seed":"3/4"},
+      {"id":"R000031267","name":"Dimitrijs Bekasovs","seed":"5/8"},
+      {"id":"R000035561","name":"Ivo Strods","seed":"5/8"},
+      {"id":"R000058598","name":"Aivis Gailītis","seed":"5/8"},
+      {"id":"R000034429","name":"Gunārs Priževoits","seed":"5/8"},
+      {"id":"R000187202","name":"Gatis Lagzdiņš","seed":"9/16"},
+      {"id":"R000045226","name":"Viktors Tomas","seed":"9/16"},
+      {"id":"R000136026","name":"Gatis Dinters","seed":"9/16"},
+      {"id":"R000032018","name":"Ēriks Tikaiže","seed":"9/16"},
+      {"id":"R000247867","name":"Valerijs Lopatenoks","seed":"9/16"},
+      {"id":"R000236422","name":"Oskars Vilītis","seed":"9/16"},
+      {"id":"R000038772","name":"reinis kucers","seed":"9/16"},
+      {"id":"R000245326","name":"Arturs Vitins","seed":"9/16"},
+      {"id":"R000258578","name":"Aleksandrs Demskis","seed":"17/32"},
+      {"id":"R000042177","name":"Artūrs Balčuns","seed":"17/32"},
+      {"id":"R000148592","name":"Edgars Avotins","seed":"17/32"},
+      {"id":"R000282618","name":"Elīna Vilīte","seed":"17/32"},
+      {"id":"R000038826","name":"Ieva Šterna-Tikaiže","seed":"17/32"},
+      {"id":"R000324064","name":"Jūlija Voropajeva","seed":"17/32"},
+      {"id":"R000245261","name":"Alina Nescerecka","seed":"17/32"},
+      {"id":"R000315973","name":"Denis Voropajev","seed":"17/32"},
+      {"id":"R000234906","name":"Irina Lopatenoka","seed":"17/32"},
+      {"id":"R000038181","name":"Sergejs Sidorovs","seed":"17/32"},
+      {"id":"R000245013","name":"Janis Bekers","seed":"17/32"},
+      {"id":"R000323027","name":"Vizma Simane","seed":"17/32"},
+      {"id":"R000388817","name":"Dzintars Smalcis","seed":"17/32"},
+      {"id":"R000035839","name":"Sonora Liepa","seed":"17/32"},
+      {"id":"R000322390","name":"Dainis Bošs","seed":"17/32"},
+      {"id":"R000220070","name":"Juris Alhimovičs","seed":"17/32"},
+      {"id":"R000389473","name":"Olegs Novodvorskis"},
+      {"id":"R000393415","name":"Alise Boša"},
+      {"id":"R000344474","name":"Aija Balčuna"},
+      {"id":"R000393364","name":"viņš vwinberg"}
+    ]
+  }
 }

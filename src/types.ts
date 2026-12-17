@@ -37,6 +37,15 @@ export interface TournamentConfig {
   /** Visible part of the timeline, minutes. */
   windowMinutes?: number;
   teams: TeamConfig[];
+  /** Players to deal into teams at the draw, in RankedIn seeding order. */
+  draw?: { players: DrawPlayer[] };
+}
+
+export interface DrawPlayer {
+  id: string;
+  name: string;
+  /** As shown in RankedIn: "1", "3/4", "17/32"; absent for unseeded players. */
+  seed?: string;
 }
 
 export type MatchStatus = 'scheduled' | 'live' | 'finished' | 'cancelled' | 'bye';
