@@ -8,8 +8,8 @@
     { "id": "dasher", "name": "Dasher", "color": "#fbc02d", "icon": "icons/reindeer-gold.png", "players": [] },
     { "id": "comet", "name": "Comet", "color": "#43a047", "icon": "icons/reindeer-green.png", "players": [] },
     { "id": "blitzen", "name": "Blitzen", "color": "#3a6ff0", "icon": "icons/reindeer-blue.png", "players": [] },
-    { "id": "vixen", "name": "Vixen", "color": "#8e24aa", "icon": "icons/reindeer-purple.png", "players": [] },
-    { "id": "cupid", "name": "Cupid", "color": "#5eead4", "icon": "icons/reindeer-turquoise.png", "players": [] }
+    { "id": "cupid", "name": "Cupid", "color": "#5eead4", "icon": "icons/reindeer-turquoise.png", "players": [] },
+    { "id": "vixen", "name": "Vixen", "color": "#8e24aa", "icon": "icons/reindeer-purple.png", "players": [] }
   ],
   "draw": {
     "players": [
