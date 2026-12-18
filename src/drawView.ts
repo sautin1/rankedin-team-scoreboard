@@ -3,11 +3,13 @@ import { BATCH, cryptoRandom, deal, decodeTeams, encodeTeams, parsePots, permuta
 import { fetchTournamentName } from './rankedin';
 import type { DrawPlayer, TournamentConfig } from './types';
 
-const SHUFFLE_MS = 3000;
+const FLICKER_START_MS = 3000;
 const BETWEEN_MS = 1500;
-/** Pause before the last card of a group: there is nothing left to shuffle. */
+/** Pause before the last card of a group: the drum has nothing else to light. */
 const LAST_MS = 400;
-const SWAP_MS = 220;
+const FLICKER_MS = 200;
+/** How long a picked card holds its team colour before it flies. */
+const LOCK_MS = 700;
 const FLIGHT_MS = 900;
 
 interface Saved {
@@ -42,7 +44,7 @@ function save(key: string, s: Saved): void {
 }
 
 /**
- * Pre-tournament draw: groups of four players in seeding order are shuffled on the left
+ * Pre-tournament draw: a drum of team colours turns over each group of four players in seeding order on the left
  * and fly one by one into the team cells on the right. The whole result is dealt up front
  * from the pots in the URL fragment (#k=…); the animation only reveals it.
  */
@@ -177,8 +179,9 @@ export function startDraw(app: HTMLElement, config: TournamentConfig, params: UR
     const scale = to.height / from.height;
     const team = teams[state.assignment[index]];
     el.style.setProperty('--c', team.color);
+    el.classList.remove('lit');
     el.classList.add('picked');
-    await sleep(450);
+    await sleep(LOCK_MS);
     document.body.append(el);
     Object.assign(el.style, { position: 'fixed', left: `${from.left}px`, top: `${from.top}px`, width: `${from.width}px`, height: `${from.height}px`, margin: '0' });
     el.classList.add('flying');
@@ -199,26 +202,21 @@ export function startDraw(app: HTMLElement, config: TournamentConfig, params: UR
     busy = true;
     let cards = [...slots.querySelectorAll<HTMLElement>('.draw-card')];
     const order = permutation(cards.length, Math.random);
-    const slotsOf = new Map(cards.map((c, i) => [c, i]));
-    const shuffling = { on: true };
-    const shuffle = async () => {
-      while (shuffling.on && my === epoch) {
-        if (cards.length > 1) {
-          const a = cards[Math.floor(Math.random() * cards.length)];
-          let b = a;
-          while (b === a) b = cards[Math.floor(Math.random() * cards.length)];
-          const sa = slotsOf.get(a)!;
-          slotsOf.set(a, slotsOf.get(b)!);
-          slotsOf.set(b, sa);
-          setSlot(a, slotsOf.get(a)!);
-          setSlot(b, slotsOf.get(b)!);
+    // A drum of team colours turns down the slots: each step every colour moves one slot lower
+    // and the next colour of the drum lights up the top slot. Picked cards leave gaps, the drum keeps turning.
+    const flickering = { on: true };
+    const flicker = async () => {
+      for (let step = Math.floor(Math.random() * teams.length); flickering.on && my === epoch; step++) {
+        for (const c of cards) {
+          const slot = Number(c.dataset.index) % BATCH;
+          c.style.setProperty('--c', teams[(((step - slot) % teams.length) + teams.length) % teams.length].color);
+          c.classList.add('lit');
         }
-        await sleep(SWAP_MS);
+        await sleep(FLICKER_MS);
       }
     };
-    slots.classList.add('shuffling');
-    void shuffle();
-    await sleep(SHUFFLE_MS);
+    void flicker();
+    await sleep(FLICKER_START_MS);
     const queue = order.map((i) => cards[i]);
     const arrived: number[] = [];
     for (const el of queue) {
@@ -229,8 +227,7 @@ export function startDraw(app: HTMLElement, config: TournamentConfig, params: UR
       arrived.push(index);
       if (cards.length > 0) await sleep(cards.length > 1 ? BETWEEN_MS : LAST_MS);
     }
-    shuffling.on = false;
-    slots.classList.remove('shuffling');
+    flickering.on = false;
     if (my !== epoch) return;
     state.done++;
     state.order = [...(state.order ?? []), ...arrived];
