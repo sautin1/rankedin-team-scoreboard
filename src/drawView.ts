@@ -104,6 +104,7 @@ export function startDraw(app: HTMLElement, config: TournamentConfig, params: UR
 
   const root = app.querySelector<HTMLElement>('.draw')!;
   const slots = root.querySelector<HTMLElement>('.draw-slots')!;
+  const grid = root.querySelector<HTMLElement>('.draw-grid')!;
   const rosters = [...root.querySelectorAll<HTMLOListElement>('.draw-roster')];
   const toast = root.querySelector<HTMLElement>('.draw-toast')!;
   const boardLink = root.querySelector<HTMLAnchorElement>('[data-act=board]')!;
@@ -171,6 +172,15 @@ export function startDraw(app: HTMLElement, config: TournamentConfig, params: UR
     shown = true;
   }
 
+  /**
+   * Re-rasterizes the team grid. Chrome on Intel/Mesa GPUs (the organizer's laptop) sometimes leaves
+   * coloured specks in the grid while a card flies or a row flashes; a fresh raster wipes them.
+   */
+  function repaintGrid(): void {
+    grid.style.opacity = '0.999';
+    requestAnimationFrame(() => requestAnimationFrame(() => (grid.style.opacity = '')));
+  }
+
   async function fly(el: HTMLElement, index: number): Promise<void> {
     const li = place(index);
     li.classList.add('pending');
@@ -194,7 +204,9 @@ export function startDraw(app: HTMLElement, config: TournamentConfig, params: UR
     await sleep(FLIGHT_MS);
     el.remove();
     li.classList.remove('pending');
+    li.addEventListener('animationend', repaintGrid, { once: true });
     li.classList.add('arrived');
+    repaintGrid();
   }
 
   async function dealBatch(): Promise<void> {
