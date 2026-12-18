@@ -9,7 +9,7 @@
     { "id": "comet", "name": "Comet", "color": "#43a047", "icon": "icons/reindeer-green.png", "players": [] },
     { "id": "blitzen", "name": "Blitzen", "color": "#1e88e5", "icon": "icons/reindeer-blue.png", "players": [] },
     { "id": "vixen", "name": "Vixen", "color": "#8e24aa", "icon": "icons/reindeer-purple.png", "players": [] },
-    { "id": "cupid", "name": "Cupid", "color": "#00acc1", "icon": "icons/reindeer-turquoise.png", "players": [] }
+    { "id": "cupid", "name": "Cupid", "color": "#ec407a", "icon": "icons/reindeer-pink.png", "players": [] }
   ],
   "draw": {
     "players": [

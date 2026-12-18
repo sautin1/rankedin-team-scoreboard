@@ -5,6 +5,8 @@ import type { DrawPlayer, TournamentConfig } from './types';
 
 const SHUFFLE_MS = 3000;
 const BETWEEN_MS = 1500;
+/** Pause before the last card of a group: there is nothing left to shuffle. */
+const LAST_MS = 400;
 const SWAP_MS = 220;
 const FLIGHT_MS = 900;
 
@@ -12,6 +14,8 @@ interface Saved {
   assignment: number[];
   /** Batches already dealt. */
   done: number;
+  /** Dealt players in the order they arrived, so rosters keep it after a reload. */
+  order?: number[];
 }
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -126,12 +130,10 @@ export function startDraw(app: HTMLElement, config: TournamentConfig, params: UR
     return li;
   }
 
-  /** Adds a player row to a team in seeding order. */
+  /** Adds a player row to the end of their team. */
   function place(index: number): HTMLLIElement {
-    const roster = rosters[state.assignment[index]];
     const li = row(players[index], index);
-    const after = [...roster.children].find((c) => Number((c as HTMLElement).dataset.index) > index);
-    roster.insertBefore(li, after ?? null);
+    rosters[state.assignment[index]].append(li);
     return li;
   }
 
@@ -218,16 +220,20 @@ export function startDraw(app: HTMLElement, config: TournamentConfig, params: UR
     void shuffle();
     await sleep(SHUFFLE_MS);
     const queue = order.map((i) => cards[i]);
-    for (const [n, el] of queue.entries()) {
+    const arrived: number[] = [];
+    for (const el of queue) {
       if (my !== epoch) return;
       cards = cards.filter((c) => c !== el);
-      await fly(el, Number(el.dataset.index));
-      if (n < queue.length - 1) await sleep(BETWEEN_MS);
+      const index = Number(el.dataset.index);
+      await fly(el, index);
+      arrived.push(index);
+      if (cards.length > 0) await sleep(cards.length > 1 ? BETWEEN_MS : LAST_MS);
     }
     shuffling.on = false;
     slots.classList.remove('shuffling');
     if (my !== epoch) return;
     state.done++;
+    state.order = [...(state.order ?? []), ...arrived];
     save(key, state);
     shown = false;
     busy = false;
@@ -254,8 +260,9 @@ export function startDraw(app: HTMLElement, config: TournamentConfig, params: UR
     slots.innerHTML = '';
     shown = false;
     root.classList.remove('final');
-    const dealt = Math.min(state.done, batches) * BATCH;
-    for (let i = 0; i < Math.min(dealt, players.length); i++) place(i);
+    const dealt = Math.min(Math.min(state.done, batches) * BATCH, players.length);
+    const order = state.order?.length === dealt ? state.order : Array.from({ length: dealt }, (_, i) => i);
+    for (const i of order) place(i);
     if (state.done >= batches) finish(false);
     else showBatch(true);
   }

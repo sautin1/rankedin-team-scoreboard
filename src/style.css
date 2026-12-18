@@ -25,7 +25,7 @@ canvas.board { position: fixed; inset: 0; width: 100vw; height: 100vh; display: 
 .draw { position: fixed; inset: 0; display: flex; flex-direction: column; padding: 2.5vh 2.5vw 3vh; overflow: hidden; }
 .draw-title { font-family: "Mountains of Christmas", serif; font-size: 6vh; line-height: 1; margin: 0 0 2.5vh; min-height: 6vh; }
 .draw-body { flex: 1; display: flex; min-height: 0; transition: margin 1s ease; }
-.draw.final .draw-body { margin-bottom: 3.5vh; }
+.draw.final .draw-body { margin-bottom: calc(2vh + 30px); }
 .draw-queue {
   width: 27vw; flex: none; padding-right: 2.5vw; margin-right: 2.5vw;
   border-right: 2px solid rgba(255,255,255,0.18);
@@ -81,8 +81,8 @@ canvas.board { position: fixed; inset: 0; width: 100vw; height: 100vh; display: 
 }
 .draw.final .draw-actions { opacity: 1; pointer-events: auto; }
 .draw-btn {
-  font: 600 14px "Nunito", sans-serif; color: rgba(255,255,255,0.7); text-decoration: none; cursor: pointer;
-  padding: 6px 12px; border-radius: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18);
+  font: 600 13px "Nunito", sans-serif; color: rgba(255,255,255,0.7); text-decoration: none; cursor: pointer;
+  padding: 5px 11px; border-radius: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18);
 }
 .draw-btn:hover { color: #fff; background: rgba(255,255,255,0.14); }
 .draw-toast {
