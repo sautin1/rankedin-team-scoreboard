@@ -42,14 +42,18 @@ canvas.board { position: fixed; inset: 0; width: 100vw; height: 100vh; display: 
 .draw-card .name { font-size: 3.4vh; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .draw-card .seed { font-size: 2.3vh; font-weight: 700; color: #ffd54f; min-height: 2.3vh; }
 .draw-card.below { transform: translateY(110vh); }
-.draw-slots.shuffling .draw-card { animation: wobble 0.5s ease-in-out infinite alternate; }
+.draw-card.lit {
+  background: color-mix(in srgb, var(--c) 30%, #0d1b3d); border-color: var(--c);
+  box-shadow: 0 0 2.5vh color-mix(in srgb, var(--c) 60%, transparent);
+  transition: top 0.22s ease, transform 0.7s cubic-bezier(.2,.8,.3,1), opacity 0.7s ease, background 0.12s, border-color 0.12s, box-shadow 0.12s;
+}
 .draw-card.picked {
-  animation: none !important; transform: scale(1.06);
+  animation: lock 0.5s ease-out; transform: scale(1.06);
   background: color-mix(in srgb, var(--c) 45%, #0d1b3d); border-color: var(--c);
   box-shadow: 0 0 4vh var(--c);
 }
 .draw-card.flying { z-index: 10; box-shadow: none; will-change: transform, opacity; transform-origin: 0 50%; transition: transform 0.9s cubic-bezier(.5,0,.3,1), opacity 0.9s ease-in; }
-@keyframes wobble { from { transform: rotate(-0.6deg); } to { transform: rotate(0.6deg); } }
+@keyframes lock { 0% { transform: scale(1); } 45% { transform: scale(1.14); } 100% { transform: scale(1.06); } }
 
 .draw-grid { flex: 1; isolation: isolate; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 2vh 1.6vw; min-width: 0; }
 .draw-team {
