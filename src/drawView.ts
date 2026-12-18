@@ -185,7 +185,7 @@ export function startDraw(app: HTMLElement, config: TournamentConfig, params: UR
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
         el.style.transform = `translate(${to.left - from.left}px, ${to.top - from.top + (to.height - from.height) / 2}px) scale(${scale})`;
-        el.style.opacity = '0.3';
+        el.style.opacity = '0';
       }),
     );
     await sleep(FLIGHT_MS);
