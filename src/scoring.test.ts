@@ -38,6 +38,11 @@ describe('matchPoints', () => {
     expect(matchPoints(match([[11, 5], [8, 11], [0, 1]], 'finished', false), rules)).toEqual([19, 17]);
   });
 
+  it('counts a golden point typed in as a full game as a single point', () => {
+    expect(matchPoints(match([[11, 5], [8, 11], [11, 0]], 'finished', true), rules)).toEqual([20, 16]);
+    expect(matchPoints(match([[11, 5], [8, 11], [0, 11]], 'finished', false), rules)).toEqual([19, 17]);
+  });
+
   it('adds the golden point when RankedIn stores no decider game', () => {
     expect(matchPoints(match([[11, 5], [8, 11]], 'finished', true), rules)).toEqual([20, 16]);
   });
