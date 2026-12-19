@@ -4,12 +4,54 @@
   "format": { "gamesToWin": 2, "pointsPerGame": 11, "decider": "goldenPoint" },
   "windowMinutes": 30,
   "teams": [
-    { "id": "rudolph", "name": "Rudolph", "color": "#e53935", "icon": "icons/reindeer-red.png", "players": [] },
-    { "id": "dasher", "name": "Dasher", "color": "#fbc02d", "icon": "icons/reindeer-gold.png", "players": [] },
-    { "id": "comet", "name": "Comet", "color": "#43a047", "icon": "icons/reindeer-green.png", "players": [] },
-    { "id": "blitzen", "name": "Blitzen", "color": "#3a6ff0", "icon": "icons/reindeer-blue.png", "players": [] },
-    { "id": "cupid", "name": "Cupid", "color": "#5eead4", "icon": "icons/reindeer-turquoise.png", "players": [] },
-    { "id": "vixen", "name": "Vixen", "color": "#8e24aa", "icon": "icons/reindeer-purple.png", "players": [] }
+    { "id": "rudolph", "name": "Rudolph", "color": "#e53935", "icon": "icons/reindeer-red.png", "players": [
+        {"id":"R000034429","name":"Gunārs Priževoits"},
+        {"id":"R000045226","name":"Viktors Tomas"},
+        {"id":"R000245326","name":"Arturs Vitins"},
+        {"id":"R000245261","name":"Alina Nescerecka"},
+        {"id":"R000315973","name":"Denis Voropajev"},
+        {"id":"R000388817","name":"Dzintars Smalcis"}
+      ] },
+    { "id": "dasher", "name": "Dasher", "color": "#fbc02d", "icon": "icons/reindeer-gold.png", "players": [
+        {"id":"R000029261","name":"Andrejs Sautins"},
+        {"id":"R000038772","name":"reinis kucers"},
+        {"id":"R000148592","name":"Edgars Avotins"},
+        {"id":"R000234906","name":"Irina Lopatenoka"},
+        {"id":"R000038181","name":"Sergejs Sidorovs"},
+        {"id":"R000393415","name":"Alise Boša"}
+      ] },
+    { "id": "comet", "name": "Comet", "color": "#43a047", "icon": "icons/reindeer-green.png", "players": [
+        {"id":"R000031267","name":"Dimitrijs Bekasovs"},
+        {"id":"R000035561","name":"Ivo Strods"},
+        {"id":"R000247867","name":"Valerijs Lopatenoks"},
+        {"id":"R000258578","name":"Aleksandrs Demskis"},
+        {"id":"R000282618","name":"Elīna Vilīte"},
+        {"id":"R000393364","name":"viņš vwinberg"}
+      ] },
+    { "id": "blitzen", "name": "Blitzen", "color": "#3a6ff0", "icon": "icons/reindeer-blue.png", "players": [
+        {"id":"R000039859","name":"Aivars Lucijanovs"},
+        {"id":"R000058598","name":"Aivis Gailītis"},
+        {"id":"R000042177","name":"Artūrs Balčuns"},
+        {"id":"R000038826","name":"Ieva Šterna-Tikaiže"},
+        {"id":"R000035839","name":"Sonora Liepa"},
+        {"id":"R000322390","name":"Dainis Bošs"}
+      ] },
+    { "id": "cupid", "name": "Cupid", "color": "#5eead4", "icon": "icons/reindeer-turquoise.png", "players": [
+        {"id":"R000046202","name":"Ēriks Strods"},
+        {"id":"R000136026","name":"Gatis Dinters"},
+        {"id":"R000032018","name":"Ēriks Tikaiže"},
+        {"id":"R000323027","name":"Vizma Simane"},
+        {"id":"R000264837","name":"Andrejs Kudrjavcevs"},
+        {"id":"R000389473","name":"Olegs Novodvorskis"}
+      ] },
+    { "id": "vixen", "name": "Vixen", "color": "#8e24aa", "icon": "icons/reindeer-purple.png", "players": [
+        {"id":"R000196974","name":"Lukas Kazemekaitis"},
+        {"id":"R000187202","name":"Gatis Lagzdiņš"},
+        {"id":"R000236422","name":"Oskars Vilītis"},
+        {"id":"R000324064","name":"Jūlija Voropajeva"},
+        {"id":"R000220070","name":"Juris Alhimovičs"},
+        {"id":"R000344474","name":"Aija Balčuna"}
+      ] }
   ],
   "draw": {
     "players": [
