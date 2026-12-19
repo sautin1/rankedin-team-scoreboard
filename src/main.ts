@@ -1,6 +1,6 @@
 import { Board } from './board';
 import { tournaments } from './config';
-import { decodeTeams, withTeams } from './draw';
+import { assignmentFromConfig, decodeTeams, withTeams } from './draw';
 import { startDraw } from './drawView';
 import { fetchTournamentName } from './rankedin';
 import { startDemo, startLive, withDemoPlayers } from './sources';
@@ -38,6 +38,7 @@ if (!config) {
             <div class="dots">${t.teams.map((team) => `<span style="background:${esc(team.color)}" title="${esc(team.name)}"></span>`).join('')}</div>
           </div>
           <div class="links">
+            ${assignmentFromConfig(t) ? `<a href="?t=${encodeURIComponent(t.slug)}&draw=1">Teams</a>` : ''}
             <a href="?t=${encodeURIComponent(t.slug)}&demo=1">Demo</a>
             <a href="${esc(t.url)}" target="_blank" rel="noopener">RankedIn ↗</a>
           </div>
